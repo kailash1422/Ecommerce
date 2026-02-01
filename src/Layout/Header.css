@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: none;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.header {
+    background-color: rgba(0, 0, 0, 0.842);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    height: 100%;
+}
+
+/* Logo Styling */
+.logo-container {
+    flex: 0 0 auto;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 68px;
+    width: auto;
+    object-fit: contain;
+    z-index: 1100;
+    max-height: none;
+    display: block;
+}
+
+.nav-menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-list {
+    display: flex;
+    gap: 4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #d4d4d4;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ff5825;
+}
+
+/* Underline effect for active/hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #ff5825;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Right Side: Search and Cart */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex: 0 0 auto;
+}
+
+
+
+/* Contact Info (Desktop Only) */
+.header-contact-details {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-right: 1.5rem;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding-right: 1.5rem;
+}
+
+.header-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #e6e6e6;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 99999;
+    pointer-events: auto;
+}
+
+.header-contact-item svg {
+    color: #ff5825;
+}
+
+.header-contact-item:hover {
+    color: #ff5825;
+}
+
+/* Cart Icon */
+.cart-icon-container {
+    color: #e0e0e0;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon-container:hover {
+    color: #ff5825;
+}
+
+/* Mobile Menu Icon */
+.mobile-menu-icon {
+    display: none;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.mobile-contact-info {
+    display: none;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .header-contact-details {
+        display: none;
+    }
+
+    .nav-list {
+        gap: 2rem;
+    }
+
+    .search-bar input {
+        width: 150px;
+    }
+
+    .search-bar input:focus {
+        width: 180px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .header {
+        padding: 0 1.5rem;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+        z-index: 2000;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: #1a1a1a;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 80px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        transition: right 0.3s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+        z-index: 1050;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    /* Adjust Logo for Mobile */
+    .logo-img {
+        height: 60px;
+        position: static;
+        transform: none;
+    }
+
+    /* Mobile Contact Info */
+    .mobile-contact-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+        width: 100%;
+        padding-bottom: 2rem;
+    }
+
+    .mobile-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        color: #b0b0b0;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .mobile-contact-item svg {
+        color: #ff5825;
+    }
+
+    /* Search Bar Adjustment */
+    .search-bar {
+        padding: 0.4rem 0.8rem;
+    }
+
+    .search-bar input {
+        width: 0;
+        opacity: 0;
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+
+    /* Expand search on focus or logic change if needed, 
+       but for now let's keep it collapsible or small icon */
+    .search-bar:focus-within input,
+    .search-bar input:focus {
+        width: 120px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-right {
+        gap: 1rem;
+    }
+
+    .logo-img {
+        height: 50px;
+    }
+}
+
+/* Cart Badge */
+.cart-icon-container {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #ff5825;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
